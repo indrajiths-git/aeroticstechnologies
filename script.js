@@ -17,7 +17,6 @@ const heroFlight = document.querySelector('.hero');
 if (heroFlight && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const droneVideo = heroFlight.querySelector('.drone-video');
   const sectionFlight = document.querySelector('.section-flight');
-  const sectionDroneVideo = sectionFlight?.querySelector('.section-flight-video');
   const introSection = document.querySelector('.intro');
   const whiteWash = document.querySelector('.white-wash');
   const heroTrust = document.querySelector('.hero-trust');
@@ -145,8 +144,6 @@ if (heroFlight && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       clearTimeout(settlePlayback);
       settlePlayback = setTimeout(() => { droneVideo.playbackRate = 0.75; }, 110);
     }
-    if (sectionDroneVideo) sectionDroneVideo.playbackRate = Math.min(4, 0.75 + velocity * 2.5);
-
     if (altitudeReadout) altitudeReadout.textContent = Math.round(12480 + progress * 6180).toLocaleString('en-US');
     if (speedReadout) speedReadout.textContent = `${(48.6 + progress * 186.4).toFixed(1)} KM/H`;
     if (rangeReadout) rangeReadout.textContent = `${(3.8 - progress * 2.6).toFixed(1)} KM`;
