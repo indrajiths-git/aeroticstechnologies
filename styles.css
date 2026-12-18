@@ -188,3 +188,7 @@ footer p{margin-top:18px;font-size:8px}
 
 /* Keep primary copy above all flight overlays. */
 .nav-wrap{z-index:20}.hero-copy{z-index:12}.hero-copy .button{position:relative;z-index:2}.hero-copy .primary{color:#102025!important}.hero-copy .text-button{color:#edfafa!important}
+
+/* Original Aerotics identity — kept as the supplied artwork, with a separate high-contrast plate. */
+.brand-original{display:inline-flex;align-items:center;gap:0;padding:3px;background:#f4f5f3;border:1px solid rgba(255,255,255,.72);box-shadow:0 7px 20px rgba(0,0,0,.22);line-height:0}.brand-logo{display:block;width:174px;height:auto;max-height:72px;object-fit:contain}.nav-wrap .brand-original{color:inherit}.nav-wrap .brand-original:hover{opacity:.96}footer .brand-original{padding:2px;box-shadow:none;border-color:var(--line)}
+@media(max-width:800px){.brand-logo{width:136px;max-height:57px}.nav-wrap .brand-original{padding:2px}}
