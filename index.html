@@ -13,11 +13,11 @@
   <body>
     <div class="grain"></div>
     <header class="nav-wrap">
-      <a class="brand brand-original" href="#top" aria-label="Aerotics home"><img class="brand-logo" src="aerotics-original-logo.png" alt="Aerotics Technologies — Quality &amp; Trust Delivered Together" /></a>
+      <a class="brand brand-original" href="#top" aria-label="Aerotics home"><img class="brand-logo" src="aerotics-logo-header-crop-v4.png" alt="Aerotics Technologies — Aerospace, Automotive, Drones" /></a>
       <nav aria-label="Main navigation">
         <a href="#capabilities">Capabilities</a><a href="#industries">Industries</a><a href="#proof">Why Aerotics</a><a href="#contact">Contact</a>
       </nav>
-      <a class="nav-cta" href="#contact">Start a project <span>↗</span></a>
+      <a class="nav-cta" href="#contact"><span class="cta-label">Start a project</span><span>↗</span></a>
       <button class="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
     </header>
 
@@ -29,23 +29,42 @@
           <p class="hero-text">Aerotics is an engineering partner for organisations that cannot afford ambiguity — from aerospace programs and digital technical data to field-ready drone operations.</p>
           <div class="hero-actions"><a class="button primary" href="#capabilities">Explore capabilities <b>↓</b></a><a class="button text-button" href="#contact">Talk to our team <b>→</b></a></div>
         </div>
+        <aside class="flight-message" aria-label="Ready to explore what moves next? Scroll to see the advancements we bring across every domain.">
+          <p class="flight-message-kicker"><span class="flight-word" style="--word-index:0">READY</span><span class="flight-word" style="--word-index:1">TO</span><span class="flight-word" style="--word-index:2">EXPLORE</span></p>
+          <h2><span class="flight-word" style="--word-index:3">What</span> <span class="flight-word" style="--word-index:4">moves</span><br /><em class="flight-word" style="--word-index:5">next?</em></h2>
+          <p class="flight-message-copy"><span class="flight-word" style="--word-index:6">Scroll to see the advancements we bring across every domain.</span></p>
+          <span class="flight-message-line" aria-hidden="true"></span>
+        </aside>
         <div class="hero-visual reveal" aria-label="Aerotics drone in flight with live flight telemetry">
+          <div class="sky-stage"><img class="sky-photo" src="aero-sky-flight-v1.png" alt="Dusk sky above clouds" /></div>
           <div class="aero-grid"></div>
-          <div class="drone-stage"><img class="drone-photo" src="aero-drone-hero-v1.png" alt="Industrial drone flying above clouds at dusk" /></div>
+          <div class="drone-stage">
+            <video class="drone-video" autoplay loop muted playsinline preload="auto" aria-label="Industrial drone in forward flight with spinning propellers">
+              <source src="drone-carbon-props-loop.webm" type="video/webm" />
+            </video>
+          </div>
           <div class="visual-vignette"></div><div class="scan-line"></div>
-          <div class="flight-path" aria-hidden="true"><svg viewBox="0 0 720 510" fill="none"><path d="M-30 412C105 418 130 270 252 277c109 6 88-149 227-141 92 5 114-68 272-103"/><circle cx="252" cy="277" r="7"/><circle cx="252" cy="277" r="20"/></svg></div>
+          <div class="flight-path" aria-label="Visible flight-planning route"><svg viewBox="0 0 1000 1000" fill="none" preserveAspectRatio="none"><path class="flight-route" d="M955 -45C905 90 795 205 660 358C590 438 548 528 552 640C556 754 622 862 700 1045"/><g class="route-waypoint route-waypoint-one"><circle cx="660" cy="358" r="8"/><circle cx="660" cy="358" r="26"/><text x="682" y="344">01 / MESSAGE</text></g><g class="route-waypoint route-waypoint-two"><circle cx="552" cy="640" r="7"/><circle cx="552" cy="640" r="21"/><text x="575" y="626">02 / LANDING</text></g></svg></div>
           <div class="flight-hud hud-top"><span>FLIGHT SYSTEM / A-07</span><b>LIVE</b></div>
-          <div class="flight-hud hud-left"><span>ALTITUDE</span><strong>12,480<small> M</small></strong><i></i><span>GROUND SPEED <b>48.6 KM/H</b></span></div>
+          <div class="flight-hud hud-left"><span>ALTITUDE</span><strong><span data-flight-altitude>12,480</span><small> M</small></strong><i></i><span>GROUND SPEED <b data-flight-speed>48.6 KM/H</b></span></div>
           <div class="flight-hud hud-bottom"><span>MISSION STATUS</span><strong>NOMINAL</strong><em>●</em></div>
+          <div class="flight-hud hud-telemetry"><span>RANGE <b data-flight-range>3.8 KM</b></span><span>HEADING <b data-flight-heading>041°</b></span><span>LINK <b data-flight-link>98%</b></span></div>
           <div class="radar" aria-hidden="true"><span></span><i></i></div>
           <p class="visual-caption">AUTONOMOUS AERIAL SYSTEMS <span>↗</span></p>
         </div>
         <div class="scroll-cue"><span></span> Scroll to explore</div>
       </section>
 
-      <section class="trust-strip" aria-label="Aerotics credentials">
+      <div class="trust-strip hero-trust" aria-label="Aerotics credentials">
         <p>TRUSTED IN COMPLEX ENVIRONMENTS</p><div></div><span>ISO 9001:2015</span><span>DGCA APPROVED RPTO</span><span>STARTUP INDIA</span><span>NSDC CERTIFIED</span>
-      </section>
+      </div>
+      <div class="white-wash" aria-hidden="true"></div>
+
+      <div class="section-flight" aria-hidden="true">
+        <video class="section-flight-video" autoplay loop muted playsinline preload="auto">
+          <source src="drone-carbon-props-loop.webm" type="video/webm" />
+        </video>
+      </div>
 
       <section class="intro section-pad">
         <div class="section-label">01 / OUR VIEW</div>
@@ -92,7 +111,7 @@
         </form>
       </section>
     </main>
-    <footer><a class="brand brand-original" href="#top" aria-label="Aerotics home"><img class="brand-logo" src="aerotics-original-logo.png" alt="Aerotics Technologies — Quality &amp; Trust Delivered Together" /></a><p>QUALITY &amp; TRUST DELIVERED TOGETHER.</p><p>© 2026 AEROTICS TECHNOLOGIES LLP</p></footer>
-    <script src="script.js"></script>
+    <footer><a class="brand brand-original" href="#top" aria-label="Aerotics home"><img class="brand-logo" src="aerotics-logo-header-crop-v4.png" alt="Aerotics Technologies — Aerospace, Automotive, Drones" /></a><p>QUALITY &amp; TRUST DELIVERED TOGETHER.</p><p>© 2026 AEROTICS TECHNOLOGIES LLP</p></footer>
+    <script src="script.js?v=section-flight-v1"></script>
   </body>
 </html>
