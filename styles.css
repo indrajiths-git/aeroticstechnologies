@@ -185,3 +185,6 @@ footer p{margin-top:18px;font-size:8px}
 @keyframes horizontal-pan{0%{transform:translateX(-3.5%)}100%{transform:translateX(3.5%)}}@keyframes scan-horizontal{0%,18%{transform:translateX(-45%) skewX(-20deg);opacity:0}32%,68%{opacity:1}83%,100%{transform:translateX(310%) skewX(-20deg);opacity:0}}
 @media(max-width:800px){.nav-wrap .brand,.nav-wrap nav a{color:#f1f9fa}.hero{min-height:735px}.hero-copy{left:7vw;right:7vw;top:156px}.hero-copy h1{font-size:clamp(50px,14vw,76px)}.hero-copy .hero-text{font-size:14px}.hero-visual{height:100%;clip-path:none}.drone-stage{width:150%;left:-28%;animation:horizontal-pan 16s ease-in-out infinite alternate}.drone-photo{object-position:62% center}.radar{left:18px;top:87px}.visual-caption{left:18px;top:164px}.hud-top{right:18px;top:88px}.hud-left{display:none}.hud-bottom{right:18px;bottom:24px}.flight-path{opacity:.45}.scroll-cue{left:7vw}}
 @media(prefers-reduced-motion:reduce){.drone-stage,.scan-line{animation:none}}
+
+/* Keep primary copy above all flight overlays. */
+.nav-wrap{z-index:20}.hero-copy{z-index:12}.hero-copy .button{position:relative;z-index:2}.hero-copy .primary{color:#102025!important}.hero-copy .text-button{color:#edfafa!important}
