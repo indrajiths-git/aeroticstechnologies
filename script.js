@@ -30,6 +30,7 @@ if (heroFlight && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
   let lastScrollY = window.scrollY;
   let lastScrollTime = performance.now();
   let settlePlayback;
+  let settleGroundSpeed;
   const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value));
   const smooth = (value) => {
     const t = clamp(value);
@@ -96,8 +97,9 @@ if (heroFlight && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
     }
 
     if (whiteWash && introSection) {
-      const washOutStart = introSection.offsetTop + introSection.offsetHeight - height * 0.6;
-      const washOut = smooth(clamp((window.scrollY - washOutStart) / Math.max(1, height * 0.25)));
+      // Resolve the white hand-off inside Our View, rather than carrying the washed state into Capabilities.
+      const washOutStart = introSection.offsetTop + introSection.offsetHeight * 0.44;
+      const washOut = smooth(clamp((window.scrollY - washOutStart) / Math.max(1, height * 0.16)));
       const washOpacity = whiteTransition * (1 - washOut);
       whiteWash.style.setProperty('--white-wash-opacity', `${washOpacity}`);
       whiteWash.style.setProperty('--white-wash-visibility', washOpacity > 0.01 ? 'visible' : 'hidden');
@@ -113,13 +115,13 @@ if (heroFlight && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     if (sectionFlight && introSection) {
       const heroExit = heroFlight.offsetTop + travel;
-      const flightEnd = introSection.offsetTop + introSection.offsetHeight * 0.78;
+      const flightEnd = introSection.offsetTop + introSection.offsetHeight * 0.52;
       const sectionProgress = clamp((window.scrollY - heroExit) / Math.max(1, flightEnd - heroExit));
       // The aircraft reaches its final pose exactly as the white scene takes over.
       const landingPoint = 0.001;
       const land = smooth(clamp(sectionProgress / landingPoint));
       const isInFlight = window.scrollY <= flightEnd;
-      const opacity = sectionProgress > 0.93 ? (1 - sectionProgress) / 0.07 : 1;
+      const opacity = sectionProgress > 0.7 ? (1 - sectionProgress) / 0.3 : 1;
       const landingScroll = introSection.offsetTop;
 
       // One aircraft for the entire sequence: 35% upper-right → 90% hero exit → 30% Our View landing.
@@ -144,8 +146,13 @@ if (heroFlight && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
       clearTimeout(settlePlayback);
       settlePlayback = setTimeout(() => { droneVideo.playbackRate = 0.75; }, 110);
     }
-    if (altitudeReadout) altitudeReadout.textContent = Math.round(12480 + progress * 6180).toLocaleString('en-US');
-    if (speedReadout) speedReadout.textContent = `${(48.6 + progress * 186.4).toFixed(1)} KM/H`;
+    if (altitudeReadout) altitudeReadout.textContent = Math.round(50 - progress * 38).toLocaleString('en-US');
+    if (speedReadout) {
+      const groundSpeed = Math.min(20, velocity * 16);
+      speedReadout.textContent = `${groundSpeed.toFixed(1)} KM/H`;
+      clearTimeout(settleGroundSpeed);
+      settleGroundSpeed = setTimeout(() => { speedReadout.textContent = '0.0 KM/H'; }, 140);
+    }
     if (rangeReadout) rangeReadout.textContent = `${(3.8 - progress * 2.6).toFixed(1)} KM`;
     if (headingReadout) headingReadout.textContent = `${String(Math.round(41 + progress * 47)).padStart(3, '0')}°`;
     if (linkReadout) linkReadout.textContent = `${Math.round(98 - progress * 11)}%`;
